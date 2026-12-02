@@ -42,11 +42,11 @@ in
       lua-language-server
       marksman
       nixd
-      pyright
       rust-analyzer
       sqls
       taplo
       terraform-ls
+      ty
       typescript-language-server
       vscode-langservers-extracted
       yaml-language-server

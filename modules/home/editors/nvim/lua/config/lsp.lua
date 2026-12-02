@@ -75,7 +75,6 @@ vim.lsp.config("rust_analyzer", {
 
 vim.lsp.enable({
   "bashls",
-  "pyright",
   "cssls",
   "dockerls",
   "fish_lsp",
@@ -90,6 +89,7 @@ vim.lsp.enable({
   "taplo",
   "terraformls",
   "ts_ls",
+  "ty",
   "yamlls",
 })
 
