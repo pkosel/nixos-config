@@ -37,7 +37,7 @@
     riff-client
     signal-desktop
     todoist-electron
-    # Zotero is omitted until its Firefox ESR dependency builds on 26.05 (nixpkgs#595119).
+    zotero
   ];
 
   programs.home-manager.enable = true;
