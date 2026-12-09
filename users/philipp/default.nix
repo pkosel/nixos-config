@@ -6,6 +6,7 @@
     ../../modules/home/cli
     ../../modules/home/desktop
     ../../modules/home/editors
+    ../../modules/home/libreoffice.nix
     ../../modules/home/obsidian.nix
     ../../modules/home/papra.nix
   ];
@@ -31,7 +32,6 @@
     dconf-editor
     foliate
     gnome-tweaks
-    libreoffice
     markdown-anki-decks
     newsflash
     proton-pass
