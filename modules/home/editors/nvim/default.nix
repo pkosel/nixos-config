@@ -36,6 +36,7 @@ in
 
       # Language servers
       bash-language-server
+      cook-cli
       dockerfile-language-server
       fish-lsp
       just-lsp
@@ -109,6 +110,7 @@ in
         parsers: with parsers; [
           bash
           comment
+          cooklang
           css
           csv
           diff

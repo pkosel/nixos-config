@@ -13,6 +13,7 @@
   home.packages = with pkgs; [
     # Command-line tools
     btop
+    cook-cli
     fd
     gh
     jq

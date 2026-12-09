@@ -1,4 +1,5 @@
 require("nvim-treesitter").setup({})
+vim.treesitter.language.register("cooklang", "cook")
 
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("config.treesitter", { clear = true }),

@@ -32,6 +32,22 @@ vim.lsp.config("bashls", {
   },
 })
 
+vim.lsp.config("cooklang", {
+  cmd = { "cook", "lsp" },
+  filetypes = { "cook" },
+  root_dir = function(bufnr, on_dir)
+    -- Use the directory above config/ so the server can load config/aisle.conf.
+    local recipe_root = vim.fs.root(bufnr, function(name, path)
+      return name == "aisle.conf"
+        or (
+          name == "config"
+          and vim.fn.filereadable(path .. "/config/aisle.conf") == 1
+        )
+    end)
+    on_dir(recipe_root or vim.fs.root(bufnr, ".git"))
+  end,
+})
+
 -- Neovim supplies rust-analyzer, but the project shell supplies the toolchain
 -- so Cargo, rustc, Clippy, and rust-src match the project rather than a global version.
 local resolve_rust_root_dir = vim.lsp.config.rust_analyzer.root_dir
@@ -75,6 +91,7 @@ vim.lsp.config("rust_analyzer", {
 
 vim.lsp.enable({
   "bashls",
+  "cooklang",
   "cssls",
   "dockerls",
   "fish_lsp",
