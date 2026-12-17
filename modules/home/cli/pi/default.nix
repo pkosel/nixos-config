@@ -1,13 +1,14 @@
 { pkgs, ... }:
 
 {
-  home = {
-    packages = with pkgs; [
-      pi
-      # The mcp-nixos server used by pi runs through uvx.
-      uv
-    ];
+  programs.pi-coding-agent = {
+    enable = true;
+    package = pkgs.pi;
+    # The mcp-nixos server used by Pi runs through uvx.
+    extraPackages = [ pkgs.uv ];
+  };
 
+  home = {
     file = {
       ".pi/agent/themes/nightowl.json".source = ./themes/nightowl.json;
       ".pi/agent/themes/nightowl-light.json".source = ./themes/nightowl-light.json;
