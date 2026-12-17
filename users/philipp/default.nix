@@ -20,6 +20,7 @@
     jq
     mdcat
     nvd
+    openspec
     sd
     unzip
     wl-clipboard
