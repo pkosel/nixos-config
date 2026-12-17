@@ -38,7 +38,8 @@
     riff-client
     signal-desktop
     todoist-electron
-    zotero
+    # Re-add Zotero once nixpkgs packages it with a supported Firefox ESR.
+    # Its ESR 140 dependency is end-of-life: https://github.com/NixOS/nixpkgs/issues/599774
   ];
 
   programs.home-manager.enable = true;
