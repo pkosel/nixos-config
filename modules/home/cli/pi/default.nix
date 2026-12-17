@@ -6,6 +6,36 @@
     package = pkgs.pi;
     # The mcp-nixos server used by Pi runs through uvx.
     extraPackages = [ pkgs.uv ];
+    # Pi also stores runtime state in settings.json.
+    mutableSettings = true;
+
+    settings = {
+      defaultProvider = "openai";
+      defaultModel = "gpt-6.2-sol";
+      enabledModels = [
+        "openai/gpt-6-luna"
+        "openai/gpt-6.1-terra"
+        "openai/gpt-6.2-sol"
+        "openai/gpt-6.2-astra"
+        "openai/gpt-6.3-astra"
+      ];
+      theme = "nightowl-light/nightowl";
+      packages = [
+        {
+          source = "git:https://github.com/mitsuhiko/agent-stuff";
+          extensions = [
+            "extensions/session-breakdown.ts"
+            "extensions/todos.ts"
+            "extensions/whimsical.ts"
+          ];
+          skills = [ ];
+          prompts = [ "commands/discuss.md" ];
+          themes = [ ];
+        }
+        "npm:pi-web-access"
+      ];
+      defaultThinkingLevel = "high";
+    };
   };
 
   home = {
